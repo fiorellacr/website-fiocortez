@@ -1,0 +1,323 @@
+---
+// Gato naranja que sigue el cursor con la mirada (inspirado en ojito.dev)
+---
+
+<div class="cat-wrapper" data-cat>
+  <div class="cat-bubble" aria-live="polite" data-bubble></div>
+
+  <button type="button" class="cat-button" aria-label="Orange cat, click to say hi" data-cat-button>
+    <svg class="cat-svg" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Sombra -->
+      <ellipse cx="100" cy="203" rx="62" ry="6" fill="#000" opacity="0.08" />
+
+      <!-- Cola -->
+      <path class="cat-tail" d="M138 182 C 178 182, 192 150, 176 112" fill="none" stroke="#f28c28" stroke-width="15" stroke-linecap="round" />
+      <path class="cat-tail" d="M180 128 L 176 112" fill="none" stroke="#d9701a" stroke-width="15" stroke-linecap="round" />
+
+      <!-- Cuerpo -->
+      <g class="cat-body">
+        <ellipse cx="100" cy="160" rx="52" ry="40" fill="#f28c28" />
+        <ellipse cx="100" cy="170" rx="27" ry="26" fill="#fde2c4" />
+        <path d="M58 148 Q66 152 64 162 M142 148 Q134 152 136 162" fill="none" stroke="#d9701a" stroke-width="4" stroke-linecap="round" />
+        <ellipse cx="80" cy="197" rx="15" ry="8" fill="#f8a14a" />
+        <ellipse cx="120" cy="197" rx="15" ry="8" fill="#f8a14a" />
+        <path d="M76 197 v4 M84 197 v4 M116 197 v4 M124 197 v4" stroke="#d9701a" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Cabeza (se inclina hacia el cursor) -->
+      <g data-head>
+        <g class="cat-ear cat-ear-left">
+          <polygon points="50,74 56,20 92,52" fill="#f28c28" />
+          <polygon points="60,64 63,34 82,53" fill="#f9a8b8" />
+        </g>
+        <g class="cat-ear cat-ear-right">
+          <polygon points="150,74 144,20 108,52" fill="#f28c28" />
+          <polygon points="140,64 137,34 118,53" fill="#f9a8b8" />
+        </g>
+
+        <ellipse cx="100" cy="94" rx="58" ry="50" fill="#f28c28" />
+
+        <!-- Rayitas -->
+        <path d="M100 45 v14 M87 48 l3 11 M113 48 l-3 11" stroke="#d9701a" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M43 92 h14 M45 102 h12 M157 92 h-14 M155 102 h-12" stroke="#d9701a" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Hocico -->
+        <ellipse cx="100" cy="116" rx="24" ry="16" fill="#fde2c4" />
+
+        <!-- Ojos -->
+        <g class="cat-eye" data-eye>
+          <ellipse cx="78" cy="90" rx="14" ry="15" fill="#b5e48c" stroke="#7c2d12" stroke-width="2" />
+          <g data-pupil>
+            <ellipse cx="78" cy="90" rx="4.5" ry="10" fill="#1f2937" />
+            <circle cx="80.5" cy="85" r="2.5" fill="#fff" />
+          </g>
+        </g>
+        <g class="cat-eye" data-eye>
+          <ellipse cx="122" cy="90" rx="14" ry="15" fill="#b5e48c" stroke="#7c2d12" stroke-width="2" />
+          <g data-pupil>
+            <ellipse cx="122" cy="90" rx="4.5" ry="10" fill="#1f2937" />
+            <circle cx="124.5" cy="85" r="2.5" fill="#fff" />
+          </g>
+        </g>
+
+        <!-- Ojos felices (hover) -->
+        <g class="cat-happy-eyes">
+          <path d="M65 94 Q78 79 91 94 M109 94 Q122 79 135 94" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Mejillas -->
+        <ellipse cx="62" cy="114" rx="8" ry="4.5" fill="#f472b6" opacity="0.35" />
+        <ellipse cx="138" cy="114" rx="8" ry="4.5" fill="#f472b6" opacity="0.35" />
+
+        <!-- Nariz y boca -->
+        <path d="M94 108 h12 l-6 7 z" fill="#e8798f" stroke="#7c2d12" stroke-width="1" stroke-linejoin="round" />
+        <path d="M100 115 q0 7 -8 7 M100 115 q0 7 8 7" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Bigotes -->
+        <path d="M74 112 L36 106 M74 117 L35 119 M126 112 L164 106 M126 117 L165 119" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+      </g>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .cat-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .cat-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 1.5rem;
+  }
+
+  .cat-button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  .cat-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .cat-bubble {
+    position: absolute;
+    top: -0.5rem;
+    right: 0;
+    background: white;
+    color: var(--color-text);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    border: 2px solid #f28c28;
+    box-shadow: 0 8px 24px -8px rgba(242, 140, 40, 0.45);
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  .cat-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 1.5rem;
+    border: 8px solid transparent;
+    border-top-color: #f28c28;
+    border-bottom: 0;
+  }
+
+  .cat-wrapper.is-meowing .cat-bubble {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Cola */
+  .cat-tail {
+    transform-box: view-box;
+    transform-origin: 138px 182px;
+    animation: tail-wag 3.2s ease-in-out infinite;
+  }
+
+  /* Respiración */
+  .cat-body {
+    transform-box: view-box;
+    transform-origin: 100px 205px;
+    animation: breathe 3.5s ease-in-out infinite;
+  }
+
+  /* Parpadeo */
+  .cat-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.09s ease, opacity 0.15s ease;
+  }
+
+  .cat-wrapper.is-blinking .cat-eye {
+    transform: scaleY(0.1);
+  }
+
+  /* Ojos felices al pasar el mouse */
+  .cat-happy-eyes {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .cat-wrapper.is-happy .cat-eye {
+    opacity: 0;
+  }
+
+  .cat-wrapper.is-happy .cat-happy-eyes {
+    opacity: 1;
+  }
+
+  /* Orejas al hacer click */
+  .cat-ear {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+
+  .cat-wrapper.is-meowing .cat-ear-left {
+    animation: ear-twitch-left 0.45s ease;
+  }
+
+  .cat-wrapper.is-meowing .cat-ear-right {
+    animation: ear-twitch-right 0.45s ease 0.08s;
+  }
+
+  @keyframes tail-wag {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(9deg); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.015, 1.03); }
+  }
+
+  @keyframes ear-twitch-left {
+    0%, 100% { transform: rotate(0); }
+    40% { transform: rotate(-14deg); }
+  }
+
+  @keyframes ear-twitch-right {
+    0%, 100% { transform: rotate(0); }
+    40% { transform: rotate(14deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-tail,
+    .cat-body,
+    .cat-wrapper.is-meowing .cat-ear-left,
+    .cat-wrapper.is-meowing .cat-ear-right {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const MESSAGES = ["Meow!", "Purrr...", "Hi there!", "Let's talk data!", "Meow meow!"];
+  const PUPIL_RANGE = 5;
+  const HEAD_RANGE = { x: 4, y: 3, rotate: 4 };
+
+  document.querySelectorAll<HTMLElement>("[data-cat]").forEach((root) => {
+    const svg = root.querySelector("svg");
+    const button = root.querySelector<HTMLButtonElement>("[data-cat-button]");
+    const bubble = root.querySelector<HTMLElement>("[data-bubble]");
+    const head = root.querySelector<SVGGElement>("[data-head]");
+    const pupils = root.querySelectorAll<SVGGElement>("[data-pupil]");
+    if (!svg || !button || !bubble || !head) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let frame = 0;
+
+    function render() {
+      const ease = reducedMotion ? 1 : 0.15;
+      current.x += (target.x - current.x) * ease;
+      current.y += (target.y - current.y) * ease;
+
+      pupils.forEach((pupil) => {
+        pupil.setAttribute(
+          "transform",
+          `translate(${current.x * PUPIL_RANGE} ${current.y * PUPIL_RANGE})`
+        );
+      });
+      head!.setAttribute(
+        "transform",
+        `translate(${current.x * HEAD_RANGE.x} ${current.y * HEAD_RANGE.y}) rotate(${current.x * HEAD_RANGE.rotate} 100 94)`
+      );
+
+      const settled =
+        Math.abs(target.x - current.x) < 0.001 && Math.abs(target.y - current.y) < 0.001;
+      frame = settled ? 0 : requestAnimationFrame(render);
+    }
+
+    function lookAt(clientX: number, clientY: number) {
+      const rect = svg!.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height * 0.43;
+      const dx = clientX - centerX;
+      const dy = clientY - centerY;
+      const distance = Math.hypot(dx, dy) || 1;
+      const strength = Math.min(1, distance / (rect.width * 0.6));
+
+      target.x = (dx / distance) * strength;
+      target.y = (dy / distance) * strength;
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+
+    function lookForward() {
+      target.x = 0;
+      target.y = 0;
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+
+    window.addEventListener("pointermove", (e) => lookAt(e.clientX, e.clientY), { passive: true });
+    document.documentElement.addEventListener("pointerleave", lookForward);
+
+    // Parpadeo aleatorio
+    function scheduleBlink() {
+      setTimeout(() => {
+        root.classList.add("is-blinking");
+        setTimeout(() => {
+          root.classList.remove("is-blinking");
+          scheduleBlink();
+        }, 140);
+      }, 2500 + Math.random() * 3500);
+    }
+    scheduleBlink();
+
+    // Ojos felices al pasar el mouse por encima
+    button.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") root.classList.add("is-happy");
+    });
+    button.addEventListener("pointerleave", () => root.classList.remove("is-happy"));
+
+    // Click: maullido
+    let messageIndex = 0;
+    let meowTimeout: ReturnType<typeof setTimeout>;
+    button.addEventListener("click", () => {
+      bubble.textContent = MESSAGES[messageIndex % MESSAGES.length];
+      messageIndex++;
+      root.classList.remove("is-meowing");
+      void root.offsetWidth; // reinicia la animación de las orejas
+      root.classList.add("is-meowing");
+      clearTimeout(meowTimeout);
+      meowTimeout = setTimeout(() => root.classList.remove("is-meowing"), 1800);
+    });
+  });
+</script>

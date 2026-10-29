@@ -3,29 +3,29 @@ const skillCategories = [
   {
     title: "Data Analysis",
     icon: "chart",
-    skills: ["Python", "SQL", "R Programming", "Statistical Analysis", "Data Cleaning", "ETL Processes"]
+    skills: ["Python", "SQL", "R Programming", "ETL Processes", "Data Cleaning", "Data Modeling"]
   },
   {
     title: "Visualization",
     icon: "eye",
-    skills: ["Power BI", "Tableau", "Looker Studio", "Google Analytics", "Data Storytelling"]
+    skills: ["Power BI", "DAX", "Power Query", "Looker Studio", "Tableau", "Google Analytics", "Data Storytelling"]
   },
   {
     title: "Tools & Platforms",
     icon: "tool",
-    skills: ["MySQL Workbench", "Google Apps Script", "Microsoft Excel", "GitHub", "Google Earth", "BigQuery"]
+    skills: ["MySQL Workbench", "TablePlus", "Google Apps Script", "Excel & Google Sheets", "Power Automate", "Microsoft 365", "Google Cloud Platform", "GitHub"]
   }
 ];
 ---
 
-<section id="skills" class="section bg-white">
+<section id="skills" class="section skills-section">
   <div class="container">
     <h2 class="section-title">Skills & Technologies</h2>
     <p class="section-subtitle">Technologies and tools I work with</p>
 
     <div class="skills-categories">
-      {skillCategories.map((category, index) => (
-        <div class="skill-category" style={`animation-delay: ${index * 150}ms`}>
+      {skillCategories.map((category) => (
+        <div class="skill-category">
           <div class="category-header">
             {category.icon === "chart" && (
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="category-icon">
@@ -49,7 +49,7 @@ const skillCategories = [
           </div>
           <div class="skills-tags">
             {category.skills.map((skill) => (
-              <span class="skill-tag">{skill}</span>
+              <span class="skill-tag mono">{skill}</span>
             ))}
           </div>
         </div>
@@ -59,6 +59,10 @@ const skillCategories = [
 </section>
 
 <style>
+  .skills-section {
+    background-color: var(--color-surface);
+  }
+
   .section-subtitle {
     text-align: center;
     color: var(--color-text-light);
@@ -74,19 +78,17 @@ const skillCategories = [
   }
 
   .skill-category {
-    background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+    background-color: var(--color-background);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
     padding: 2rem;
     transition: all 0.3s ease;
-    animation: fadeInUp 0.5s ease forwards;
-    opacity: 0;
   }
 
   .skill-category:hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-border-hover);
     transform: translateY(-4px);
-    box-shadow: 0 10px 40px -10px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 10px 40px -10px rgba(194, 65, 12, 0.2);
   }
 
   .category-header {
@@ -113,20 +115,20 @@ const skillCategories = [
   }
 
   .skill-tag {
-    background-color: white;
+    background-color: var(--color-surface);
     color: var(--color-text);
-    padding: 0.5rem 1rem;
+    padding: 0.4rem 0.875rem;
     border-radius: 2rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     border: 1px solid var(--color-border);
     transition: all 0.3s ease;
   }
 
   .skill-tag:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-ink);
     color: white;
-    border-color: var(--color-primary);
+    border-color: var(--color-ink);
     transform: scale(1.05);
   }
 

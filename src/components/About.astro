@@ -2,7 +2,7 @@
 
 ---
 
-<section id="about" class="section bg-white">
+<section id="about" class="section about-section">
   <div class="container">
     <h2 class="section-title">About Me</h2>
 
@@ -31,7 +31,7 @@
           </div>
           <h3 class="about-card-title">Data Analyst</h3>
           <p class="about-card-text">
-            Expert in transforming raw data into structured insights. Proficient in Python scripting, SQL queries, and automated report generation.
+            3+ years turning multi-source data into management dashboards and KPIs. Advanced Power BI (DAX, Power Query, data modeling), Python for ETL and automation, and SQL.
           </p>
         </div>
 
@@ -55,8 +55,15 @@
           <div class="journey-item">
             <div class="journey-dot"></div>
             <div class="journey-content">
-              <h4 class="journey-year">2025 - Present</h4>
-              <p class="journey-text">Data Analyst at AULA20</p>
+              <h4 class="journey-year">2026 - Present</h4>
+              <p class="journey-text">Data Analyst at AULA 20</p>
+            </div>
+          </div>
+          <div class="journey-item">
+            <div class="journey-dot"></div>
+            <div class="journey-content">
+              <h4 class="journey-year">2025 - 2026</h4>
+              <p class="journey-text">Master's in Visual Analytics and Big Data (In Progress)</p>
             </div>
           </div>
           <div class="journey-item">
@@ -73,13 +80,6 @@
               <p class="journey-text">Bachelor's in Software Engineering Completed</p>
             </div>
           </div>
-          <div class="journey-item">
-            <div class="journey-dot"></div>
-            <div class="journey-content">
-              <h4 class="journey-year">2025 - 2026</h4>
-              <p class="journey-text">Master's in Visual Analytics and Big Data (In Progress)</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -87,6 +87,10 @@
 </section>
 
 <style>
+  .about-section {
+    background-color: var(--color-surface);
+  }
+
   .about-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -101,7 +105,7 @@
   }
 
   .about-card {
-    background-color: #fdf2f8;
+    background-color: var(--color-background);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
     padding: 1.5rem;
@@ -118,15 +122,15 @@
     justify-content: center;
     width: 48px;
     height: 48px;
-    background-color: #dbeafe;
-    border-radius: 0.5rem;
+    background-color: var(--color-accent-soft);
+    border-radius: 0.75rem;
     margin-bottom: 1rem;
     color: var(--color-primary);
   }
 
   .about-card-title {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-text);
     margin-bottom: 0.5rem;
   }
@@ -137,7 +141,7 @@
   }
 
   .journey-card {
-    background-color: #fdf2f8;
+    background-color: var(--color-background);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
     padding: 1.5rem;
@@ -145,8 +149,8 @@
 
   .journey-title {
     font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--color-primary);
+    font-weight: 700;
+    color: var(--color-ink);
     margin-bottom: 1.5rem;
   }
 
@@ -165,15 +169,18 @@
   .journey-dot {
     width: 12px;
     height: 12px;
-    background-color: var(--color-primary);
+    background-color: var(--color-accent);
     border-radius: 50%;
     margin-top: 0.25rem;
     flex-shrink: 0;
   }
 
   .journey-year {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-text);
+    letter-spacing: -0.01em;
+    color: var(--color-primary);
     margin-bottom: 0.25rem;
   }
 

@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
-/* Custom styles for Fiorella's portfolio - Professional Style */
+/* Paleta "gato naranja": naranja de marca + azul marino + fondo crema */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-secondary: #ec4899;
-  --color-secondary-dark: #db2777;
-  --color-background: #fff7ed;
-  --color-background-white: #ffffff;
-  --color-text: #1f2937;
-  --color-text-light: #6b7280;
-  --color-border: #bfdbfe;
-  --color-border-hover: #60a5fa;
-  --font-main: "Nunito", system-ui, sans-serif;
+  --color-primary: #c2410c;        /* naranja de marca (AA con texto blanco) */
+  --color-primary-dark: #9a3412;
+  --color-accent: #f28c28;         /* naranja del gato, solo decorativo */
+  --color-accent-soft: #ffedd5;
+  --color-ink: #1e2a3a;            /* azul marino para títulos y texto */
+  --color-background: #fff8f0;     /* crema */
+  --color-surface: #ffffff;
+  --color-text: #1e2a3a;
+  --color-text-light: #5b6575;
+  --color-border: #f1dcc6;
+  --color-border-hover: #e8a86a;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-main: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
@@ -22,8 +25,17 @@ html {
 body {
   font-family: var(--font-main);
   color: var(--color-text);
-  background: linear-gradient(to bottom, #fdf2f8, #ffffff);
+  background-color: var(--color-background);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .container {
@@ -37,16 +49,32 @@ body {
 }
 
 .section-title {
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: 2.5rem;
+  font-weight: 800;
   text-align: center;
   margin-bottom: 4rem;
-  color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+/* Etiquetas pequeñas en monoespaciada (fechas, herramientas, estados) */
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
 }
 
 /* Cards */
 .card {
-  background-color: #fdf2f8;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   padding: 1.5rem;
@@ -83,12 +111,14 @@ body {
 }
 
 .btn-secondary {
-  background-color: var(--color-secondary);
-  color: white;
+  background-color: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-secondary-dark);
+  background-color: var(--color-ink);
+  color: white;
   transform: scale(1.05);
 }
 
@@ -113,14 +143,14 @@ body {
 .progress-bar {
   width: 100%;
   height: 0.5rem;
-  background-color: #dbeafe;
+  background-color: var(--color-accent-soft);
   border-radius: 9999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(to right, #3b82f6, #2563eb);
+  background: linear-gradient(to right, var(--color-accent), var(--color-primary));
   border-radius: 9999px;
   transition: width 1s ease-out;
 }
@@ -150,7 +180,7 @@ body {
 .form-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  background-color: #fdf2f8;
+  background-color: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   font-family: var(--font-main);
@@ -160,7 +190,7 @@ body {
 .form-input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
 }
 
 .form-label {
@@ -211,6 +241,23 @@ body {
 
 .animate-bounce {
   animation: bounce 2s infinite;
+}
+
+/* Scroll reveal (la clase .reveal la agrega el script del Layout) */
+.reveal:not(.is-visible) {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  /* fill-mode backwards: al terminar no bloquea los transform de :hover */
+  animation: fadeInUp 0.7s ease backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Navigation */
