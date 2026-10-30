@@ -7,7 +7,6 @@ import OrangeCat from "./OrangeCat.astro";
 
   <div class="container hero-content">
     <div class="hero-text">
-      <span class="hero-status mono"><span class="hero-status-dot"></span>Currently at AULA 20</span>
       <h1 class="hero-title">Fiorella Cortez</h1>
       <p class="hero-subtitle">Data Analyst & Software Engineer</p>
       <p class="hero-description">
@@ -85,35 +84,6 @@ import OrangeCat from "./OrangeCat.astro";
     order: -1;
     width: min(220px, 60vw);
     margin: 0 auto;
-  }
-
-  .hero-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.375rem 1rem;
-    margin-bottom: 1.5rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    box-shadow: 0 4px 14px -6px rgba(242, 140, 40, 0.4);
-  }
-
-  .hero-status-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: var(--color-accent);
-    box-shadow: 0 0 0 0 rgba(242, 140, 40, 0.6);
-    animation: status-ping 2s infinite;
-  }
-
-  @keyframes status-ping {
-    0% { box-shadow: 0 0 0 0 rgba(242, 140, 40, 0.6); }
-    70%, 100% { box-shadow: 0 0 0 8px rgba(242, 140, 40, 0); }
   }
 
   .hero-title {
