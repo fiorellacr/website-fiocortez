@@ -99,7 +99,7 @@
   }
 
   .cat-button:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 
@@ -114,13 +114,13 @@
     position: absolute;
     top: -0.5rem;
     right: 0;
-    background: white;
-    color: var(--color-text);
-    font-weight: 700;
-    padding: 0.5rem 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 13px/1 var(--font-mono);
+    padding: 0.55rem 0.8rem;
     border-radius: 1rem;
-    border: 2px solid #f28c28;
-    box-shadow: 0 8px 24px -8px rgba(242, 140, 40, 0.45);
+    border: 1px solid var(--rule);
+    box-shadow: none;
     opacity: 0;
     transform: translateY(8px) scale(0.9);
     transition: opacity 0.25s ease, transform 0.25s ease;
@@ -135,7 +135,7 @@
     bottom: -9px;
     left: 1.5rem;
     border: 8px solid transparent;
-    border-top-color: #f28c28;
+    border-top-color: var(--rule);
     border-bottom: 0;
   }
 

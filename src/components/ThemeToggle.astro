@@ -1,0 +1,105 @@
+---
+import type { Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const labels = {
+  en: { group: "Theme", system: "System", light: "Light", dark: "Dark" },
+  es: { group: "Tema", system: "Sistema", light: "Claro", dark: "Oscuro" },
+}[lang];
+---
+
+<div class="theme-toggle" role="radiogroup" aria-label={labels.group}>
+  <button type="button" role="radio" data-theme-choice="system" aria-label={labels.system} title={labels.system}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+      <line x1="8" y1="21" x2="16" y2="21"></line>
+      <line x1="12" y1="17" x2="12" y2="21"></line>
+    </svg>
+  </button>
+  <button type="button" role="radio" data-theme-choice="light" aria-label={labels.light} title={labels.light}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    </svg>
+  </button>
+  <button type="button" role="radio" data-theme-choice="dark" aria-label={labels.dark} title={labels.dark}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--rule);
+    border-radius: 9999px;
+  }
+
+  .theme-toggle button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border: none;
+    border-radius: 9999px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .theme-toggle button:hover {
+    color: var(--ink);
+  }
+
+  .theme-toggle button[aria-checked="true"] {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .theme-toggle button:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
+  }
+</style>
+
+<script>
+  type Choice = "system" | "light" | "dark";
+  const KEY = "theme";
+
+  function read(): Choice {
+    try {
+      const v = localStorage.getItem(KEY);
+      return v === "light" || v === "dark" ? v : "system";
+    } catch {
+      return "system";
+    }
+  }
+
+  function apply(choice: Choice) {
+    const root = document.documentElement;
+    if (choice === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", choice);
+    try {
+      if (choice === "system") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, choice);
+    } catch {}
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+      const on = btn.dataset.themeChoice === choice;
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  apply(read());
+
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+    btn.addEventListener("click", () => apply(btn.dataset.themeChoice as Choice));
+  });
+</script>

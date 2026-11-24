@@ -1,204 +1,325 @@
 ---
-const experiences = [
-  {
-    company: "AULA 20",
-    position: "Data Analyst",
-    area: "Systems Area · Education",
-    period: "January 2026 - Present",
-    current: true,
-    highlights: [
-      "Consolidate and transform large volumes of academic data from multiple sources with Python, SQL and Power Query, ensuring quality and integrity, and manage databases in TablePlus for mass processing of grades.",
-      "Design, automate and maintain Power BI dashboards (DAX measures, Power Query data models) to analyze surveys of teachers, tutors and service staff collected with Microsoft Forms and processed with Python.",
-      "Build management reports and KPIs in Looker Studio and Power BI for management, treasury and the academic area, tracking daily progress, trends and deviations.",
-      "Automate processes with Google Apps Script to reduce manual work across areas, including a staff attendance tracking dashboard for HR.",
-      "Build per-user data models for campus directors to follow their own indicators (scholarship holders and debtors) for scholarship and collections management.",
-      "Load academic data into institutional systems and deliver ad hoc analyses for admissions tracking and student progress.",
-    ],
-    tools: ["Python", "SQL", "Power BI", "DAX", "Power Query", "Looker Studio", "Apps Script", "TablePlus"],
-  },
-  {
-    company: "YOFC Perú SAC",
-    position: "Project Manager Assistant",
-    area: "LTO, Implementation · Telecom",
-    period: "April 2023 - October 2025",
-    current: false,
-    highlights: [
-      "Managed mass processing of PRONATEL observations by developing Python scripts for automated data extraction, tracking KPI compliance and daily project progress.",
-      "Implemented Google Apps Script automations in Google Sheets for categorization, organization and automatic report generation.",
-      "Consolidated technical data from multiple regions (Arequipa, Áncash, La Libertad and San Martín), ensuring its quality and availability for client reporting.",
-    ],
-    tools: ["Python", "Google Apps Script", "Google Sheets", "KPI Tracking"],
-  },
-  {
-    company: "Bitel Perú",
-    position: "Operations Assistant",
-    area: "Operations Department",
-    period: "July 2019 - August 2019",
-    current: false,
-    highlights: [
-      "Supported technical staff on fiber optic splicing and fault repair work.",
-      "Generated daily technical activity reports and validated contractors' photographic documentation.",
-      "Coordinated with shift teams to handle outside plant emergencies.",
-    ],
-    tools: [],
-  },
-];
+import { content, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const e = t.experience;
+
+const toM = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + (m - 1);
+};
+const today = new Date();
+const nowM = today.getFullYear() * 12 + today.getMonth();
+const rows = e.items.map((it) => ({ ...it, months: (it.end ? toM(it.end) : nowM) - toM(it.start) + 1 }));
+const maxMonths = Math.max(...rows.map((r) => r.months));
+const totalRows = rows.length;
 ---
 
 <section id="experience" class="section">
   <div class="container">
-    <h2 class="section-title">Experience</h2>
+    <header class="sec-head" data-reveal>
+      <p class="label sec-q">{t.section.query} 02</p>
+      <h2 class="sec-title">{e.title}</h2>
+      <p class="sec-meta">{totalRows} {lang === "es" ? "filas" : "rows"} · 4 {lang === "es" ? "columnas" : "columns"}</p>
+    </header>
 
-    <div class="experience-list">
-      {experiences.map((exp) => (
-        <article class:list={["experience-card", { "is-current": exp.current }]}>
-          <div class="experience-header">
-            <div>
-              <h3 class="experience-position">{exp.position}</h3>
-              <p class="experience-company">{exp.company} <span class="experience-area">· {exp.area}</span></p>
-            </div>
-            <span class="experience-period mono">
-              {exp.current && <span class="experience-current-dot"></span>}
-              {exp.period}
+    <div class="xp window" data-reveal>
+      <div class="xp-head mono" aria-hidden="true">
+        <span>{e.cols.role}</span>
+        <span>{e.cols.company}</span>
+        <span>{e.cols.period}</span>
+        <span>{e.cols.duration}</span>
+      </div>
+
+      {rows.map((r, i) => (
+        <details class="xp-row" open={i === 0}>
+          <summary>
+            <span class="xp-role">{r.position}</span>
+            <span class="xp-company">{r.company}</span>
+            <span class="xp-period mono">{r.period}</span>
+            <span class="xp-dur">
+              <span class="databar" style={`--w:${((r.months / maxMonths) * 100).toFixed(1)}%`} data-now={r.end ? undefined : ""}></span>
+              <span class="mono">{r.months} {e.months}</span>
             </span>
+            <span class="xp-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-body">
+            <p class="xp-area mono">{r.area}</p>
+            <ul class="xp-list">
+              {r.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            {r.tools.length > 0 && (
+              <ul class="tags">
+                {r.tools.map((tool) => <li class="tag">{tool}</li>)}
+              </ul>
+            )}
           </div>
-
-          <ul class="experience-highlights">
-            {exp.highlights.map((item) => <li>{item}</li>)}
-          </ul>
-
-          {exp.tools.length > 0 && (
-            <div class="experience-tools">
-              {exp.tools.map((tool) => <span class="experience-tool mono">{tool}</span>)}
-            </div>
-          )}
-        </article>
+        </details>
       ))}
+    </div>
+
+    <div class="edu" data-reveal>
+      <p class="label">{e.education.title}</p>
+      <ul>
+        {e.education.items.map((ed) => (
+          <li>
+            <span class="edu-degree">{ed.degree}</span>
+            <span class="edu-org">{ed.org}</span>
+            <span class="edu-period mono">{ed.period}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .experience-list {
-    max-width: 860px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    position: relative;
+  .xp {
+    overflow: hidden;
   }
 
-  .experience-card {
-    background-color: white;
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: 1.25rem;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  .xp-head {
+    display: none;
   }
 
-  .experience-card:hover {
-    border-color: var(--color-border-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px -14px rgba(194, 65, 12, 0.25);
+  .xp-row + .xp-row {
+    border-top: 1px solid var(--line);
   }
 
-  .experience-card.is-current {
-    border-left: 4px solid var(--color-accent);
+  .xp-row summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 6px 16px;
+    padding: 20px;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
   }
 
-  .experience-header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+  .xp-row summary::-webkit-details-marker {
+    display: none;
   }
 
-  .experience-position {
-    font-size: 1.375rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.25rem;
+  .xp-row summary:hover {
+    background: var(--tint);
   }
 
-  .experience-company {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: var(--color-primary);
+  .xp-row[open] summary {
+    background: var(--select);
   }
 
-  .experience-area {
+  .xp-role {
+    font-size: 20px;
     font-weight: 500;
-    color: var(--color-text-light);
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
-  .experience-period {
-    display: inline-flex;
+  .xp-company,
+  .xp-period,
+  .xp-dur {
+    grid-column: 1;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .xp-period {
+    font-size: 13px;
+  }
+
+  .xp-dur {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    align-self: flex-start;
-    padding: 0.25rem 0.75rem;
-    background-color: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-text-light);
-    white-space: nowrap;
+    gap: 10px;
+    font-size: 12px;
   }
 
-  .is-current .experience-period {
-    background-color: var(--color-accent-soft);
-    border-color: transparent;
-    color: var(--color-primary);
+  /* Barra de datos: formato condicional, como en Excel */
+  .databar {
+    position: relative;
+    width: 120px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--line-soft);
+    overflow: hidden;
   }
 
-  .experience-current-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: var(--color-accent);
+  .databar::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    background: var(--ink);
+    border-radius: 2px;
+    transform-origin: left;
   }
 
-  .experience-highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-left: 1.25rem;
-    list-style: disc;
-    color: var(--color-text);
-    line-height: 1.6;
+  .databar[data-now]::before {
+    background: var(--accent);
   }
 
-  .experience-highlights li::marker {
-    color: var(--color-accent);
+  .xp.reveal .databar::before {
+    transform: scaleX(0);
   }
 
-  .experience-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
+  .xp.reveal.is-visible .databar::before {
+    transform: scaleX(1);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
   }
 
-  .experience-tool {
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    font-size: 0.75rem;
+  .xp-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    align-self: center;
+  }
+
+  .xp-toggle::before,
+  .xp-toggle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.25s ease;
+  }
+
+  .xp-toggle::after {
+    transform: rotate(90deg);
+  }
+
+  .xp-row[open] .xp-toggle::after {
+    transform: rotate(0deg);
+  }
+
+  .xp-body {
+    padding: 8px 20px 28px;
+  }
+
+  .xp-area {
+    margin: 0 0 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .xp-list {
+    display: grid;
+    gap: 12px;
+    max-width: 72ch;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .xp-list li {
+    position: relative;
+    padding-left: 24px;
+    line-height: 1.65;
+  }
+
+  .xp-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 12px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .edu {
+    display: grid;
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  .edu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .edu li {
+    display: grid;
+    gap: 4px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-degree {
+    font-size: 17px;
     font-weight: 500;
-    color: var(--color-ink);
-    background-color: var(--color-background);
+    color: var(--ink);
   }
 
-  @media (min-width: 640px) {
-    .experience-card {
-      padding: 1.75rem;
+  .edu-org {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .edu-period {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .xp-head,
+    .xp-row summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 200px 20px;
+      gap: 24px;
+      align-items: center;
+      padding: 0 24px;
     }
 
-    .experience-header {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
+    .xp-head {
+      height: 44px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .xp-row summary {
+      min-height: 72px;
+    }
+
+    .xp-role,
+    .xp-company,
+    .xp-period,
+    .xp-dur {
+      grid-column: auto;
+    }
+
+    .xp-company {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .xp-toggle {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .xp-body {
+      padding: 8px 24px 32px;
+    }
+
+    .edu {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .edu li {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: baseline;
     }
   }
 </style>

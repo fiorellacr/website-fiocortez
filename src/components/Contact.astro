@@ -1,337 +1,185 @@
 ---
+import { content, links, type Lang } from "../i18n/content";
 
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const c = t.contact;
 ---
 
-<section id="contact" class="section contact-section">
+<section id="contact" class="section contact">
   <div class="container">
-    <h2 class="section-title">Let's Work Together</h2>
+    <header class="sec-head" data-reveal>
+      <p class="label sec-q">{t.section.query} 05</p>
+      <h2 class="sec-title">{c.title}</h2>
+      <p class="sec-meta">{c.text}</p>
+    </header>
 
-    <div class="contact-wrapper">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3 class="contact-subtitle">Get in Touch</h3>
-          <p class="contact-text">
-            I'm always open to new opportunities and interesting projects.
-            Let's discuss how I can help with your next data analysis or software engineering project!
-          </p>
+    <p class="lead" data-reveal>{c.lead}</p>
 
-          <div class="contact-cards">
-            <div class="contact-card">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <div>
-                <p class="contact-card-title">Email</p>
-                <a href="mailto:fiorellacortez00@gmail.com" class="contact-card-link">fiorellacortez00@gmail.com</a>
-              </div>
-            </div>
+    <div class="grid">
+      <ul class="links" data-reveal>
+        <li><a href={t.cv.href} download><span>{t.cv.label}</span><span class="mono">PDF ↓</span></a></li>
+        <li><a href={t.cv.alt.href} download><span>{t.cv.alt.label}</span><span class="mono">PDF ↓</span></a></li>
+        <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="mono">↗</span></a></li>
+        <li><a href={links.github} target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="mono">↗</span></a></li>
+        <li><a href={links.x} target="_blank" rel="noopener noreferrer"><span>X</span><span class="mono">↗</span></a></li>
+      </ul>
 
-            <div class="contact-card">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <p class="contact-card-title">Location</p>
-                <p class="contact-card-text">Peru</p>
-              </div>
-            </div>
+      <form
+        action="https://formspree.io/f/mgoovavj"
+        method="POST"
+        id="contact-form"
+        class="form window"
+        data-reveal
+        data-sending={c.sending}
+        data-send={c.send}
+        data-ok={c.ok}
+        data-error={c.error}
+      >
+        <p class="label">{c.formTitle}</p>
+        <div class="row2">
+          <div class="field">
+            <label for="name" class="label">{c.name}</label>
+            <input type="text" id="name" name="name" class="input" placeholder={c.namePh} autocomplete="name" required />
           </div>
-
-          <div class="social-section">
-            <p class="social-title">Follow Me</p>
-            <div class="social-links">
-              <a href="https://www.linkedin.com/in/fio-cortez/" target="_blank" rel="noopener noreferrer" class="social-card">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-              <a href="https://github.com/fiorellacr" target="_blank" rel="noopener noreferrer" class="social-card">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                <span>GitHub</span>
-              </a>
-              <a href="https://x.com/FiorellaCR00" target="_blank" rel="noopener noreferrer" class="social-card">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-                <span>Twitter/X</span>
-              </a>
-            </div>
+          <div class="field">
+            <label for="email" class="label">{c.emailLabel}</label>
+            <input type="email" id="email" name="email" class="input" placeholder={c.emailPh} autocomplete="email" required />
           </div>
         </div>
-
-        <div class="contact-form-wrapper">
-          <h3 class="form-title">Send a Message</h3>
-          <form
-            action="https://formspree.io/f/mgoovavj"
-            method="POST"
-            id="contact-form"
-          >
-            <div class="form-group">
-              <label for="name" class="form-label">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                class="form-input"
-                placeholder="Your name"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="email" class="form-label">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder="your@email.com"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                class="form-input"
-                placeholder="Your message..."
-                required></textarea>
-            </div>
-
-            <input type="hidden" name="_subject" value="Nuevo mensaje desde tu sitio web" />
-
-            <button type="submit" class="btn btn-primary submit-btn">
-              Send Message
-            </button>
-
-            <div id="form-status" class="form-status"></div>
-          </form>
+        <div class="field">
+          <label for="message" class="label">{c.message}</label>
+          <textarea id="message" name="message" rows="4" class="input" placeholder={c.messagePh} required></textarea>
         </div>
-      </div>
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde tu sitio web" />
+        <div class="foot">
+          <button type="submit" class="btn btn-ink">{c.send}</button>
+          <p id="form-status" class="status" role="status"></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
 
 <style>
-  .contact-section {
-    background-color: var(--color-background);
+  .lead {
+    margin: 0;
+    max-width: 34ch;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: pretty;
   }
 
-  .contact-wrapper {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .contact-grid {
+  .grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 48px;
+    margin-top: 48px;
   }
 
-  .contact-subtitle {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: 1.5rem;
+  .links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-self: start;
   }
 
-  .contact-text {
-    color: var(--color-text-light);
-    line-height: 1.75;
-    margin-bottom: 2rem;
-  }
-
-  .contact-cards {
+  .links a {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .contact-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    transition: border-color 0.3s ease;
-  }
-
-  .contact-card:hover {
-    border-color: var(--color-border-hover);
-  }
-
-  .contact-icon {
-    width: 24px;
-    height: 24px;
-    color: var(--color-primary);
-  }
-
-  .contact-card-title {
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .contact-card-link {
-    color: var(--color-primary);
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease, padding 0.2s ease;
   }
 
-  .contact-card-link:hover {
-    color: var(--color-primary-dark);
+  .links a .mono {
+    font-size: 13px;
+    color: var(--muted);
   }
 
-  .contact-card-text {
-    color: var(--color-text-light);
+  .links a:hover {
+    color: var(--accent-ink);
+    padding-left: 6px;
   }
 
-  .social-section {
-    margin-top: 2rem;
+  .form {
+    display: grid;
+    gap: 20px;
+    padding: 24px;
   }
 
-  .social-title {
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: 1rem;
+  .form > .label {
+    margin: 0;
   }
 
-  .social-links {
+  .row2 {
+    display: grid;
+    gap: 20px;
+  }
+
+  .foot {
     display: flex;
-    gap: 1rem;
     flex-wrap: wrap;
-  }
-
-  .social-card {
-    display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    flex: 1;
-    min-width: 120px;
+    gap: 16px;
   }
 
-  .social-card:hover {
-    border-color: var(--color-border-hover);
+  .status {
+    margin: 0;
+    font-size: 14px;
   }
 
-  .social-card svg {
-    width: 24px;
-    height: 24px;
-    color: var(--color-primary);
-    fill: var(--color-primary);
-  }
-
-  .social-card span {
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-
-  .contact-form-wrapper {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: 2rem;
-  }
-
-  .form-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: 1.5rem;
-  }
-
-  .form-group {
-    margin-bottom: 1rem;
-  }
-
-  .submit-btn {
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-
-  .form-status {
-    margin-top: 1rem;
-    padding: 0.75rem;
-    text-align: center;
-    font-size: 0.875rem;
-    border-radius: 0.5rem;
-    display: none;
-  }
-
-  .form-status.success {
-    display: block;
-    background-color: #d1fae5;
-    color: #065f46;
-    border: 1px solid #10b981;
-  }
-
-  .form-status.error {
-    display: block;
-    background-color: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #ef4444;
-  }
+  .status.ok { color: var(--ok); }
+  .status.error { color: var(--error); }
 
   @media (min-width: 768px) {
-    .contact-grid {
+    .form {
+      padding: 32px;
+    }
+
+    .row2 {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 64px;
     }
   }
 </style>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const status = document.getElementById('form-status') as HTMLDivElement;
-  const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-  form?.addEventListener('submit', async (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    status.className = 'form-status';
-    status.textContent = '';
-
-    const formData = new FormData(form);
-
+    if (!submit || !status) return;
+    submit.disabled = true;
+    submit.textContent = form.dataset.sending ?? "";
+    status.className = "status";
+    status.textContent = "";
     try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      if (response.ok) {
-        status.className = 'form-status success';
-        status.textContent = 'Message sent! I will get back to you soon.';
-        form.reset();
-      } else {
-        throw new Error('Error sending message');
-      }
-    } catch (error) {
-      status.className = 'form-status error';
-      status.textContent = 'There was an error. Please try again.';
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      status.className = "status ok";
+      status.textContent = form.dataset.ok ?? "";
+      form.reset();
+    } catch {
+      status.className = "status error";
+      status.textContent = form.dataset.error ?? "";
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Message';
+      submit.disabled = false;
+      submit.textContent = form.dataset.send ?? "";
     }
   });
 </script>

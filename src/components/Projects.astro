@@ -1,0 +1,522 @@
+---
+import { content, links, thesisResults, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const p = t.projects;
+
+const locale = lang === "es" ? "es-PE" : "en-US";
+const fmt = (n: number, d = 2) => n.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+const scaleMax = Math.ceil(Math.max(...thesisResults.flatMap((r) => [r.strategy, r.hold])));
+const pct = (v: number) => `${((v / scaleMax) * 100).toFixed(2)}%`;
+const ticks = Array.from({ length: scaleMax + 1 }, (_, i) => i);
+const first = thesisResults[0];
+const data = JSON.stringify(
+  thesisResults.map((r) => ({
+    model: r.model,
+    auc: fmt(r.auc, 3),
+    accuracy: `${fmt(r.accuracy * 100, 1)}%`,
+    strategy: fmt(r.strategy),
+    hold: fmt(r.hold),
+  }))
+);
+---
+
+<section id="projects" class="section">
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="label sec-q">{t.section.query} 03</p>
+      <h2 class="sec-title">{p.title}</h2>
+      <p class="sec-meta">1 {lang === "es" ? "reporte" : "report"} · {p.cases.length} {lang === "es" ? "casos" : "cases"}</p>
+    </header>
+
+    <article class="report window" data-reveal data-report={data}>
+      <div class="report-head">
+        <p class="label">{p.reportLabel}</p>
+        <h3 class="report-title">{p.reportTitle}</h3>
+        <p class="report-summary">{p.reportSummary}</p>
+      </div>
+
+      <div class="slicer" role="radiogroup" aria-label={p.slicer}>
+        <span class="label">{p.slicer}</span>
+        <div class="slicer-opts">
+          {thesisResults.map((r, i) => (
+            <button type="button" role="radio" aria-checked={i === 0 ? "true" : "false"} data-model={i}>{r.model}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card"><span class="card-k mono">{p.cards.auc}</span><span class="card-v" data-k="auc">{fmt(first.auc, 3)}</span></div>
+        <div class="card"><span class="card-k mono">{p.cards.accuracy}</span><span class="card-v" data-k="accuracy">{fmt(first.accuracy * 100, 1)}%</span></div>
+        <div class="card accent"><span class="card-k mono">{p.cards.strategy}</span><span class="card-v" data-k="strategy">{fmt(first.strategy)}</span></div>
+        <div class="card"><span class="card-k mono">{p.cards.hold}</span><span class="card-v" data-k="hold">{fmt(first.hold)}</span></div>
+      </div>
+
+      <div class="report-grid">
+        <figure class="chart">
+          <figcaption class="chart-head">
+            <span class="chart-title">{p.chartTitle}</span>
+            <span class="legend mono">
+              <span><i class="sw s"></i>{p.legendStrategy}</span>
+              <span><i class="sw h"></i>{p.legendHold}</span>
+            </span>
+          </figcaption>
+          <div class="chart-body">
+            <div class="chart-grid" aria-hidden="true">
+              {ticks.map((tk) => <span style={`left:${pct(tk)}`}><em class="mono">{tk}</em></span>)}
+            </div>
+            {thesisResults.map((r, i) => (
+              <div class:list={["chart-row", { on: i === 0 }]} data-row={i}>
+                <span class="chart-label">{r.model}</span>
+                <span class="bars">
+                  <span class="bar s" style={`--w:${pct(r.strategy)}`}><b class="mono">{fmt(r.strategy)}</b></span>
+                  <span class="bar h" style={`--w:${pct(r.hold)}`}><b class="mono">{fmt(r.hold)}</b></span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="chart-note mono">{p.chartNote}</p>
+        </figure>
+
+        <div class="verdict">
+          <p class="label">{p.verdictTitle}</p>
+          <p class="verdict-text">{p.verdict}</p>
+          <ul class="tags">
+            {p.method.map((m) => <li class="tag">{m}</li>)}
+          </ul>
+          <a href={links.thesis} target="_blank" rel="noopener noreferrer" class="btn">
+            {p.repoLabel}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="cases">
+      <p class="label" data-reveal>{p.casesTitle}</p>
+      <ol>
+        {p.cases.map((c, i) => (
+          <li class="case" data-reveal>
+            <span class="case-n mono">0{i + 1}</span>
+            <div class="case-main">
+              <h4 class="case-title">{c.title}</h4>
+              <p class="case-text">{c.text}</p>
+            </div>
+            <div class="case-side">
+              <span class="case-org mono">{c.org}</span>
+              <ul class="tags">
+                {c.tags.map((tag) => <li class="tag">{tag}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .report {
+    padding: 24px;
+  }
+
+  .report-head {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .report-head .label {
+    margin: 0;
+    color: var(--accent-ink);
+  }
+
+  .report-title {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .report-summary {
+    margin: 4px 0 0;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+
+  /* Segmentador */
+  .slicer {
+    display: grid;
+    gap: 10px;
+    margin: 32px 0 16px;
+  }
+
+  .slicer .label {
+    margin: 0;
+  }
+
+  .slicer-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .slicer-opts button {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: 500 14px/1 var(--sans);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slicer-opts button:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .slicer-opts button[aria-checked="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+  }
+
+  /* Tarjetas */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .card {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px 18px;
+    background: var(--paper);
+  }
+
+  .card-k {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card-v {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.2s ease;
+  }
+
+  .card.accent .card-v {
+    color: var(--accent-ink);
+  }
+
+  .report-grid {
+    display: grid;
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  /* Gráfico */
+  .chart {
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-bottom: 24px;
+  }
+
+  .chart-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .legend {
+    display: inline-flex;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sw {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .sw.s,
+  .bar.s {
+    background: var(--accent);
+  }
+
+  .sw.h,
+  .bar.h {
+    background: var(--hold);
+  }
+
+  .chart-body {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding-bottom: 24px;
+    --label: 104px;
+  }
+
+  .chart-grid {
+    position: absolute;
+    inset: 0 0 0 calc(var(--label) + 12px);
+    pointer-events: none;
+  }
+
+  .chart-grid span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-soft);
+  }
+
+  .chart-grid em {
+    position: absolute;
+    bottom: -4px;
+    transform: translateX(-50%);
+    font-style: normal;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .chart-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    opacity: 0.45;
+    transition: opacity 0.25s ease;
+  }
+
+  .chart-row.on {
+    opacity: 1;
+  }
+
+  .chart-label {
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .chart-row.on .chart-label {
+    font-weight: 500;
+  }
+
+  .bars {
+    display: grid;
+    gap: 4px;
+  }
+
+  .bar {
+    position: relative;
+    display: block;
+    width: var(--w);
+    height: 12px;
+    border-radius: 0 2px 2px 0;
+    transform-origin: left;
+  }
+
+  .bar b {
+    position: absolute;
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .chart-note {
+    margin: 12px 0 0;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .report.reveal .bar {
+    transform: scaleX(0);
+  }
+
+  .report.reveal.is-visible .bar {
+    transform: scaleX(1);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+  }
+
+  .verdict {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .verdict .label {
+    margin: 0;
+  }
+
+  .verdict-text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* Casos */
+  .cases {
+    margin-top: 96px;
+  }
+
+  .cases > .label {
+    margin: 0 0 16px;
+  }
+
+  .cases ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px 16px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-n {
+    font-size: 12px;
+    color: var(--faint);
+    padding-top: 6px;
+  }
+
+  .case-title {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .case-text {
+    margin: 0;
+    max-width: 60ch;
+    line-height: 1.65;
+  }
+
+  .case-side {
+    grid-column: 2;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .case-org {
+    font-size: 12px;
+    color: var(--accent-ink);
+  }
+
+  @media (min-width: 768px) {
+    .report {
+      padding: 40px;
+    }
+
+    .cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .chart {
+      padding: 24px;
+    }
+
+    .chart-body {
+      --label: 120px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .report-grid {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    .case {
+      grid-template-columns: 56px minmax(0, 1fr) 280px;
+      gap: 24px;
+    }
+
+    .case-side {
+      grid-column: auto;
+      justify-items: end;
+      text-align: right;
+    }
+
+    .case-side .tags {
+      justify-content: flex-end;
+    }
+  }
+</style>
+
+<script>
+  const report = document.querySelector<HTMLElement>("[data-report]");
+  if (report) {
+    const data = JSON.parse(report.dataset.report ?? "[]") as Record<string, string>[];
+    const opts = report.querySelectorAll<HTMLButtonElement>("[data-model]");
+    const rows = report.querySelectorAll<HTMLElement>("[data-row]");
+    const values = report.querySelectorAll<HTMLElement>("[data-k]");
+
+    const select = (i: number) => {
+      opts.forEach((o, k) => o.setAttribute("aria-checked", k === i ? "true" : "false"));
+      rows.forEach((r, k) => r.classList.toggle("on", k === i));
+      values.forEach((v) => {
+        v.style.opacity = "0";
+        window.setTimeout(() => {
+          v.textContent = data[i][v.dataset.k ?? ""] ?? "";
+          v.style.opacity = "1";
+        }, 120);
+      });
+    };
+
+    opts.forEach((o, i) => o.addEventListener("click", () => select(i)));
+    rows.forEach((r, i) => r.addEventListener("click", () => select(i)));
+  }
+</script>

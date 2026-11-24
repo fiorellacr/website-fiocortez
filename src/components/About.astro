@@ -1,196 +1,101 @@
 ---
+import { content, type Lang } from "../i18n/content";
 
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const a = t.about;
 ---
 
-<section id="about" class="section about-section">
+<section id="about" class="section">
   <div class="container">
-    <h2 class="section-title">About Me</h2>
+    <header class="sec-head" data-reveal>
+      <p class="label sec-q">{t.section.query} 01</p>
+      <h2 class="sec-title">{a.title}</h2>
+      <p class="sec-meta">{a.meta}</p>
+    </header>
 
-    <div class="about-grid">
-      <div class="about-cards">
-        <div class="about-card">
-          <div class="about-card-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h3 class="about-card-title">Software Engineer</h3>
-          <p class="about-card-text">
-            Bachelor's degree in Software Engineering from Universidad Nacional Mayor de San Marcos with specialization in data analysis and processing automation.
-          </p>
-        </div>
-
-        <div class="about-card">
-          <div class="about-card-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
-          </div>
-          <h3 class="about-card-title">Data Analyst</h3>
-          <p class="about-card-text">
-            3+ years turning multi-source data into management dashboards and KPIs. Advanced Power BI (DAX, Power Query, data modeling), Python for ETL and automation, and SQL.
-          </p>
-        </div>
-
-        <div class="about-card">
-          <div class="about-card-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-            </svg>
-          </div>
-          <h3 class="about-card-title">Continuous Learner</h3>
-          <p class="about-card-text">
-            Pursuing Master's degree in Visual Analytics and Big Data at Universidad Internacional de la Rioja. Passionate about advanced data science techniques.
-          </p>
-        </div>
+    <div class="about">
+      <div class="about-text" data-reveal>
+        <p class="lead">{a.lead}</p>
+        <p class="body">{a.body}</p>
       </div>
 
-      <div class="journey-card">
-        <h3 class="journey-title">Professional Journey</h3>
-        <div class="journey-timeline">
-          <div class="journey-item">
-            <div class="journey-dot"></div>
-            <div class="journey-content">
-              <h4 class="journey-year">2026 - Present</h4>
-              <p class="journey-text">Data Analyst at AULA 20</p>
+      <aside class="props window" data-reveal>
+        <p class="label props-title">{a.propsTitle}</p>
+        <dl>
+          {a.props.map((p) => (
+            <div class="prop">
+              <dt class="mono">{p.k}</dt>
+              <dd>{p.v}</dd>
             </div>
-          </div>
-          <div class="journey-item">
-            <div class="journey-dot"></div>
-            <div class="journey-content">
-              <h4 class="journey-year">2025 - 2026</h4>
-              <p class="journey-text">Master's in Visual Analytics and Big Data (In Progress)</p>
-            </div>
-          </div>
-          <div class="journey-item">
-            <div class="journey-dot"></div>
-            <div class="journey-content">
-              <h4 class="journey-year">2023 - 2025</h4>
-              <p class="journey-text">Project Manager Assistant at YOFC Perú SAC</p>
-            </div>
-          </div>
-          <div class="journey-item">
-            <div class="journey-dot"></div>
-            <div class="journey-content">
-              <h4 class="journey-year">2022</h4>
-              <p class="journey-text">Bachelor's in Software Engineering Completed</p>
-            </div>
-          </div>
-        </div>
-      </div>
+          ))}
+        </dl>
+      </aside>
     </div>
   </div>
 </section>
 
 <style>
-  .about-section {
-    background-color: var(--color-surface);
-  }
-
-  .about-grid {
+  .about {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: start;
+    gap: 56px;
   }
 
-  .about-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  .lead {
+    margin: 0;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: pretty;
   }
 
-  .about-card {
-    background-color: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+  .body {
+    margin: 32px 0 0;
+    max-width: 58ch;
+    line-height: 1.7;
   }
 
-  .about-card:hover {
-    border-color: var(--color-border-hover);
+  .props {
+    padding: 20px 0 8px;
+    align-self: start;
   }
 
-  .about-card-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    background-color: var(--color-accent-soft);
-    border-radius: 0.75rem;
-    margin-bottom: 1rem;
-    color: var(--color-primary);
+  .props-title {
+    margin: 0 0 8px;
+    padding: 0 20px;
   }
 
-  .about-card-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: 0.5rem;
+  .props dl {
+    margin: 0;
   }
 
-  .about-card-text {
-    color: var(--color-text-light);
-    line-height: 1.6;
+  .prop {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 15px;
   }
 
-  .journey-card {
-    background-color: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+  .prop dt {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
   }
 
-  .journey-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 1.5rem;
+  .prop dd {
+    margin: 0;
+    color: var(--ink);
   }
 
-  .journey-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .journey-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .journey-dot {
-    width: 12px;
-    height: 12px;
-    background-color: var(--color-accent);
-    border-radius: 50%;
-    margin-top: 0.25rem;
-    flex-shrink: 0;
-  }
-
-  .journey-year {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--color-primary);
-    margin-bottom: 0.25rem;
-  }
-
-  .journey-text {
-    color: var(--color-text-light);
-  }
-
-  @media (min-width: 768px) {
-    .about-grid {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 960px) {
+    .about {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 80px;
     }
   }
 </style>
