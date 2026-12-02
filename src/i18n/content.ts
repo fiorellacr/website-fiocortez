@@ -37,7 +37,8 @@ export const toolMatrix: { tool: string; uses: [boolean, boolean, boolean] }[] =
 /** Raw rows of the hero "dirty CV". Same in both languages: it is the source file. */
 export const heroRaw: string[][] = [
   ["nombre", "rol", "empresa", "desde", "hasta", "sector"],
-  ["  fiorella CORTEZ ", "data analyst", "aula 20", "2026-01", "", "educacion"],
+  ["fiorella cortez", "SYSTEMS coordinator", "aula 20", "2026-12", "", "educacion"],
+  ["  fiorella CORTEZ ", "data analyst", "aula 20", "2026-01", "2026-11", "educacion"],
   ["Fiorella Cortez", "project manager asst.", "YOFC PERU SAC", "2023-04", "2025-10", "TELECOM"],
   ["fiorella cortez ", "Project Manager asst.", "YOFC PERU SAC", "2023-04", "2025-10", "telecom"],
   ["F. Cortez", "operations assistant", "bitel", "2019-07", "2019-08", " telecom"],
@@ -77,7 +78,7 @@ const en = {
     nameNote: "same value in every row, so it becomes the title",
     steps: ["Source", "Promoted Headers", "Trimmed Text", "Capitalized Each Word", "Removed Duplicates", "Replaced Value", "Changed Type", "Removed Columns"],
     headers: ["name", "role", "company", "from", "to", "sector"],
-    roles: { "Data Analyst": "Data Analyst", "Project Manager Asst.": "PM Assistant", "Operations Assistant": "Operations Assistant" },
+    roles: { "Systems Coordinator": "Systems Coordinator", "Data Analyst": "Data Analyst", "Project Manager Asst.": "PM Assistant", "Operations Assistant": "Operations Assistant" },
     companies: { "aula 20": "AULA 20", "YOFC PERU SAC": "YOFC Perú", bitel: "Bitel Perú" },
     sectors: { Educacion: "Education" },
     today: "today",
@@ -89,7 +90,7 @@ const en = {
     title: "About",
     meta: "1 row · 5 properties",
     lead: "I studied Software Engineering at San Marcos and now work in data analysis: I clean and model data and build the reports other teams use to make decisions.",
-    body: "At AULA 20 I build Power BI and Looker Studio reports for management, treasury and the academic team, and use Python and Apps Script to automate tasks that used to be done by hand. I'm also finishing a Master's in Visual Analytics and Big Data at UNIR.",
+    body: "At AULA 20 I coordinate the Systems Area: I lead the team that automates the processes of each management unit so all their data ends up in one consolidated system. Before that I built the Power BI and Looker Studio reports for management, treasury and the academic team. I'm also finishing a Master's in Visual Analytics and Big Data at UNIR.",
     propsTitle: "Properties",
     props: [
       { k: "Location", v: "Peru" },
@@ -107,11 +108,26 @@ const en = {
     items: [
       {
         company: "AULA 20",
+        position: "Systems Coordinator",
+        area: "Systems Area · Education",
+        period: "Dec 2026 to now",
+        start: "2026-12",
+        end: null as string | null,
+        highlights: [
+          "Coordinate the Systems Area, which reports to General Management, and lead a five-person team (currently being hired) in charge of automating processes for the five management units: Logistics, Administration, Academic, Commercial and Operations.",
+          "Supervise the automation flows built for each management unit and define shared standards (data model, common IDs, documentation) so they can be moved into a single system with consolidated information.",
+          "Led the automation of treasury and collections processes for the Administrative Management, now at an advanced stage.",
+          "Built the academic intranet together with the team and update it every day.",
+        ],
+        tools: ["Process automation", "Team leadership", "Data modeling", "Python", "SQL", "Apps Script", "Power BI"],
+      },
+      {
+        company: "AULA 20",
         position: "Data Analyst",
         area: "Systems Area · Education",
-        period: "Jan 2026 to now",
+        period: "Jan 2026 to Nov 2026",
         start: "2026-01",
-        end: null as string | null,
+        end: "2026-11" as string | null,
         highlights: [
           "Consolidate and transform large volumes of academic data from multiple sources with Python, SQL and Power Query, ensuring quality and integrity, and manage databases in TablePlus for mass processing of grades.",
           "Design, automate and maintain Power BI dashboards (DAX measures, Power Query data models) to analyze surveys of teachers, tutors and service staff collected with Microsoft Forms and processed with Python.",
@@ -265,7 +281,7 @@ const es: Content = {
     nameNote: "es igual en todas las filas, así que pasa a ser el título",
     steps: ["Origen", "Encabezados promovidos", "Texto recortado", "Mayúsculas iniciales", "Duplicados quitados", "Valor reemplazado", "Tipo cambiado", "Columnas quitadas"],
     headers: ["nombre", "rol", "empresa", "desde", "hasta", "sector"],
-    roles: { "Data Analyst": "Analista de Datos", "Project Manager Asst.": "Asistente de PM", "Operations Assistant": "Asistente de Operaciones" },
+    roles: { "Systems Coordinator": "Coordinadora de Sistemas", "Data Analyst": "Analista de Datos", "Project Manager Asst.": "Asistente de PM", "Operations Assistant": "Asistente de Operaciones" },
     companies: { "aula 20": "AULA 20", "YOFC PERU SAC": "YOFC Perú", bitel: "Bitel Perú" },
     sectors: { Educacion: "Educación" },
     today: "hoy",
@@ -277,7 +293,7 @@ const es: Content = {
     title: "Sobre mí",
     meta: "1 fila · 5 propiedades",
     lead: "Estudié Ingeniería de Software en San Marcos y hoy me dedico al análisis de datos: limpio y modelo la información, y armo los reportes con los que otras áreas toman decisiones.",
-    body: "En AULA 20 hago reportes en Power BI y Looker Studio para gerencia, tesorería y el área académica, y uso Python y Apps Script para automatizar tareas que antes se hacían a mano. Además, estoy terminando el Máster en Análisis y Visualización de Datos Masivos en UNIR.",
+    body: "En AULA 20 coordino el Área de Sistemas: lidero al equipo que automatiza los procesos de cada gerencia para que toda su información termine en un solo sistema consolidado. Antes armé los reportes en Power BI y Looker Studio para gerencia, tesorería y el área académica. Además, estoy terminando el Máster en Análisis y Visualización de Datos Masivos en UNIR.",
     propsTitle: "Propiedades",
     props: [
       { k: "Ubicación", v: "Perú" },
@@ -295,11 +311,26 @@ const es: Content = {
     items: [
       {
         company: "AULA 20",
+        position: "Coordinadora de Sistemas",
+        area: "Área de Sistemas · Educación",
+        period: "Dic 2026 a hoy",
+        start: "2026-12",
+        end: null,
+        highlights: [
+          "Coordino el Área de Sistemas, órgano de apoyo de la Gerencia General, y lidero un equipo de cinco personas (en proceso de selección) encargado de automatizar los procesos de las cinco gerencias: Logística, Administrativa, Académica, Comercial y Operativa.",
+          "Superviso los flujos de automatización de cada gerencia y defino estándares comunes (modelo de datos, identificadores compartidos, documentación) para trasladarlos a un solo sistema con la información consolidada.",
+          "Lideré la automatización de los procesos de tesorería y cobranzas de la Gerencia Administrativa, que hoy está en una etapa avanzada.",
+          "Desarrollé junto al equipo la intranet académica y me encargo de actualizarla todos los días.",
+        ],
+        tools: ["Automatización de procesos", "Liderazgo de equipo", "Modelado de datos", "Python", "SQL", "Apps Script", "Power BI"],
+      },
+      {
+        company: "AULA 20",
         position: "Analista de Datos",
         area: "Área de Sistemas · Educación",
-        period: "Ene 2026 a hoy",
+        period: "Ene 2026 a Nov 2026",
         start: "2026-01",
-        end: null,
+        end: "2026-11",
         highlights: [
           "Consolido y transformo grandes volúmenes de datos académicos de múltiples fuentes con Python, SQL y Power Query, asegurando su calidad e integridad, y gestiono bases de datos en TablePlus para el procesamiento masivo de notas.",
           "Diseño, automatizo y mantengo dashboards en Power BI (medidas DAX, modelos de datos en Power Query) para analizar encuestas a docentes, tutores y personal de servicio recolectadas con Microsoft Forms y procesadas con Python.",
